@@ -18,7 +18,7 @@ jobs:
       run: docker save -o rsshub_latest.tar diygod/rsshub:latest
 
     - name: Upload Artifact
-      uses: actions/upload-artifact@v3
+      uses: actions/upload-artifact@v4
       with:
         name: rsshub-image
         path: rsshub_latest.tar

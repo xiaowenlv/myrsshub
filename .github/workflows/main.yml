@@ -1,0 +1,24 @@
+name: Docker Image Packer
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v3
+
+    - name: Pull Docker Image
+      run: docker pull diygod/rsshub:latest
+
+    - name: Save Docker Image
+      run: docker save -o rsshub_latest.tar diygod/rsshub:latest
+
+    - name: Upload Artifact
+      uses: actions/upload-artifact@v3
+      with:
+        name: rsshub-image
+        path: rsshub_latest.tar
